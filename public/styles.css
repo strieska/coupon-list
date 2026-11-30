@@ -163,6 +163,49 @@ button:hover {
   gap: 10px;
 }
 
+.coupon-editor-item {
+  min-width: 0;
+  margin: 14px 0;
+  padding: 14px;
+  border: 1px solid var(--panel-border);
+  border-radius: 18px;
+}
+
+.coupon-editor-item legend {
+  padding: 0 6px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.coupon-editor-item textarea {
+  min-height: 90px;
+}
+
+.editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.editor-actions button {
+  padding: 10px 12px;
+  font-size: 0.8rem;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.bulk-import {
+  margin-top: 18px;
+}
+
+.bulk-import summary {
+  cursor: pointer;
+  color: var(--accent-2);
+}
+
 .result-box .qr-code {
   margin-bottom: 20px;
 }
@@ -203,6 +246,34 @@ button:hover {
 .coupon-list {
   display: grid;
   gap: 14px;
+}
+
+.undo-notice {
+  position: sticky;
+  top: 12px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--panel-border);
+  border-radius: 18px;
+  background: var(--bg-1);
+  box-shadow: var(--shadow);
+}
+
+.undo-notice p {
+  margin: 0 0 4px;
+}
+
+#action-feedback:empty {
+  display: none;
+}
+
+.christmas-theme .undo-notice {
+  background: #591c2a;
 }
 
 .coupon-card {

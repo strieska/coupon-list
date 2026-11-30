@@ -34,11 +34,7 @@
             </div>
           </div>
 
-          <label for="coupon-file">Upload a JSON file (optional)</label>
-          <input id="coupon-file" type="file" accept=".json,.txt" />
-
-          <label for="coupons">Coupons</label>
-          <textarea id="coupons" name="coupons" placeholder="Paste a JSON array like [{&quot;title&quot;:&quot;Free coffee&quot;,&quot;description&quot;:&quot;Complimentary coffee&quot;}] or item lines like: Free coffee | Complimentary coffee"></textarea>
+          <div id="coupon-editor"></div>
 
           <label class="theme-option" for="christmas-design">
             <input id="christmas-design" name="christmasDesign" type="checkbox" />
@@ -67,6 +63,7 @@
       </main>
     </div>
 
+    <script src="/coupon-editor.js"></script>
     <script src="/create.js"></script>
   </body>
 </html>

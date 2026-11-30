@@ -4,7 +4,7 @@ const managementKey = params.get('key');
 const form = document.getElementById('manage-form');
 const modeInput = document.getElementById('mode');
 const titleInput = document.getElementById('title');
-const couponsInput = document.getElementById('coupons');
+const couponEditor = new CouponEditor(document.getElementById('coupon-editor'), showError, hideError);
 const deleteButton = document.getElementById('delete-button');
 const statusBox = document.getElementById('status-box');
 const errorBox = document.getElementById('error-box');
@@ -17,17 +17,6 @@ function showError(message) {
 function hideError() {
   errorBox.textContent = '';
   errorBox.classList.add('hidden');
-}
-
-function formatListForTextarea(coupons) {
-  return JSON.stringify(
-    coupons.map((coupon) => ({
-      title: coupon.title,
-      description: coupon.description
-    })),
-    null,
-    2
-  );
 }
 
 async function loadList() {
@@ -44,7 +33,7 @@ async function loadList() {
 
   modeInput.value = payload.mode || 'sequential';
   titleInput.value = payload.title || 'Coupon chain';
-  couponsInput.value = formatListForTextarea(payload.coupons || []);
+  couponEditor.setCoupons(payload.coupons || []);
   statusBox.textContent = `List ID: ${payload.id}`;
 }
 
@@ -56,7 +45,7 @@ form.addEventListener('submit', async (event) => {
     const payload = {
       title: titleInput.value,
       mode: modeInput.value,
-      coupons: JSON.parse(couponsInput.value)
+      coupons: couponEditor.getCoupons()
     };
 
     const response = await fetch(`/api/lists/${listId}?key=${encodeURIComponent(managementKey)}`, {

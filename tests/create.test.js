@@ -66,6 +66,9 @@ function setup({ clipboard = { writeText: async () => {} }, payload = {}, downlo
   };
   vm.runInNewContext(source, {
     document,
+    CouponEditor: class {
+      getCoupons() { return [{ title: 'Coffee', description: '' }]; }
+    },
     navigator: { clipboard },
     FormData: class {
       get(name) { return name === 'title' ? response.title : 'Coffee'; }

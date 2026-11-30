@@ -19,8 +19,16 @@
 
       <main class="panel" id="main-panel">
         <div id="list-status" class="meta-text"></div>
+        <div id="undo-notice" class="undo-notice hidden">
+          <div>
+            <p id="undo-message" role="status"></p>
+            <span id="undo-countdown" class="meta-text" aria-hidden="true"></span>
+          </div>
+          <button id="undo-button" class="secondary-button" type="button">Undo</button>
+        </div>
+        <p id="action-feedback" class="meta-text" role="status"></p>
         <div id="coupon-list" class="coupon-list"></div>
-        <div id="error-box" class="error-box hidden"></div>
+        <div id="error-box" class="error-box hidden" role="alert"></div>
       </main>
     </div>
 

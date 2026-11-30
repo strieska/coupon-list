@@ -4,8 +4,7 @@ const errorBox = document.getElementById('error-box');
 const redeemLinkEl = document.getElementById('redeem-link');
 const manageLinkEl = document.getElementById('manage-link');
 const qrCodeEl = document.getElementById('qr-code');
-const fileInput = document.getElementById('coupon-file');
-const couponsInput = document.getElementById('coupons');
+const couponEditor = new CouponEditor(document.getElementById('coupon-editor'), showError, hideError);
 const sharingStatus = document.getElementById('sharing-status');
 const downloadButton = document.getElementById('download-gift-card');
 let createdList = null;
@@ -107,16 +106,6 @@ downloadButton.addEventListener('click', async () => {
   }
 });
 
-fileInput.addEventListener('change', async (event) => {
-  const file = event.target.files?.[0];
-  if (!file) {
-    return;
-  }
-
-  const text = await file.text();
-  couponsInput.value = text;
-});
-
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   hideError();
@@ -124,15 +113,14 @@ form.addEventListener('submit', async (event) => {
   sharingStatus.textContent = '';
   createdList = null;
 
-  const formData = new FormData(form);
-  const body = {
-    title: formData.get('title'),
-    mode: formData.get('mode'),
-    christmasDesign: formData.has('christmasDesign'),
-    coupons: formData.get('coupons')
-  };
-
   try {
+    const formData = new FormData(form);
+    const body = {
+      title: formData.get('title'),
+      mode: formData.get('mode'),
+      christmasDesign: formData.has('christmasDesign'),
+      coupons: couponEditor.getCoupons()
+    };
     const response = await fetch('/api/lists', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

@@ -3,7 +3,16 @@ const listStatus = document.getElementById('list-status');
 const listTitle = document.getElementById('list-title');
 const couponList = document.getElementById('coupon-list');
 const errorBox = document.getElementById('error-box');
+const undoNotice = document.getElementById('undo-notice');
+const undoMessage = document.getElementById('undo-message');
+const undoCountdown = document.getElementById('undo-countdown');
+const undoButton = document.getElementById('undo-button');
+const actionFeedback = document.getElementById('action-feedback');
 let expandedCouponId = null;
+let undoId = null;
+let undoTimer = null;
+let actionPending = false;
+let listVersion = 0;
 
 function showError(message) {
   errorBox.textContent = message;
@@ -14,6 +23,63 @@ function hideError() {
   errorBox.textContent = '';
   errorBox.classList.add('hidden');
 }
+
+function setActionPending(pending) {
+  actionPending = pending;
+  undoButton.disabled = pending;
+  couponList.querySelectorAll('[data-action]').forEach((button) => {
+    button.disabled = pending;
+  });
+}
+
+function renderUndo(undo) {
+  clearInterval(undoTimer);
+  undoId = undo?.id || null;
+  undoNotice.classList.toggle('hidden', !undoId);
+  if (!undoId) {
+    return;
+  }
+
+  const deadline = Date.now() + undo.remainingMs;
+  undoMessage.textContent = undo.action === 'skip' ? 'Coupon skipped.' : 'Coupon redeemed.';
+  function updateCountdown() {
+    const remaining = Math.ceil((deadline - Date.now()) / 1000);
+    undoCountdown.textContent = `${Math.max(0, remaining)} seconds to undo`;
+    if (remaining <= 0) {
+      clearInterval(undoTimer);
+      undoId = null;
+      undoNotice.classList.add('hidden');
+    }
+  }
+  undoTimer = setInterval(updateCountdown, 100);
+  updateCountdown();
+}
+
+undoButton.addEventListener('click', async () => {
+  if (!undoId || actionPending) {
+    return;
+  }
+  setActionPending(true);
+  hideError();
+  try {
+    const response = await fetch(`/api/lists/${listId}/undo`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ undoId })
+    });
+    const payload = await response.json();
+    if (!response.ok) {
+      throw new Error(payload.error || 'Unable to undo the action.');
+    }
+    expandedCouponId = null;
+    renderList(payload);
+    actionFeedback.textContent = 'Action undone.';
+  } catch (error) {
+    showError(error.message);
+  } finally {
+    setActionPending(false);
+  }
+});
 
 function renderCard(coupon, listMode) {
   const title = coupon.title || 'Hidden coupon';
@@ -91,7 +157,10 @@ async function redeemCoupon(couponId, action) {
 }
 
 function renderList(list) {
+  listVersion += 1;
   hideError();
+  actionFeedback.textContent = '';
+  renderUndo(list.undo);
   document.body.classList.toggle('christmas-theme', list.christmasDesign === true);
   listTitle.textContent = list.title || 'Coupon chain';
 
@@ -120,24 +189,36 @@ function renderList(list) {
       } else {
         expandedCouponId = couponId;
       }
-      fetchList().then(renderList).catch((error) => showError(error.message));
+      const version = listVersion;
+      fetchList().then((list) => {
+        if (!actionPending && version === listVersion) {
+          renderList(list);
+        }
+      }).catch((error) => showError(error.message));
     });
   });
 
   couponList.querySelectorAll('[data-action]').forEach((button) => {
     button.addEventListener('click', async (event) => {
       event.stopPropagation();
+      if (actionPending) {
+        return;
+      }
+      setActionPending(true);
       const { action, id } = button.dataset;
       try {
         await redeemCoupon(id, action);
       } catch (error) {
         showError(error.message);
+      } finally {
+        setActionPending(false);
       }
     });
   });
 
   const finishedCount = list.coupons.filter((coupon) => coupon.status === 'redeemed' || coupon.status === 'skipped').length;
   listStatus.textContent = `🎁 ${finishedCount} of ${list.coupons.length} gifts claimed or passed on`;
+  setActionPending(actionPending);
 }
 
 (async function init() {

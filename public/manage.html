@@ -31,8 +31,8 @@
           <label for="title">List title</label>
           <input id="title" name="title" type="text" maxlength="80" required />
 
-          <label for="coupons">Coupons</label>
-          <textarea id="coupons" name="coupons"></textarea>
+          <p class="meta-text">Saving replaces the coupons and resets redemption progress.</p>
+          <div id="coupon-editor"></div>
 
           <div class="form-row" style="margin-top: 8px;">
             <button class="primary-button" type="submit">Save changes</button>
@@ -44,6 +44,7 @@
       </main>
     </div>
 
+    <script src="/coupon-editor.js"></script>
     <script src="/manage.js"></script>
   </body>
 </html>
