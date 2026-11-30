@@ -51,12 +51,19 @@
         <div id="result" class="result-box hidden">
           <h2>Shareable redeem link</h2>
           <p><a id="redeem-link" target="_blank" rel="noreferrer"></a></p>
-          <h3>Management link</h3>
-          <p><a id="manage-link" target="_blank" rel="noreferrer"></a></p>
+          <div class="sharing-actions">
+            <button id="copy-redeem-link" class="secondary-button" type="button">Copy redeem link</button>
+            <button id="download-gift-card" class="secondary-button" type="button">Download gift card</button>
+          </div>
           <img id="qr-code" class="qr-code" alt="QR code for redeem link" />
+          <h3>Management link</h3>
+          <p class="meta-text">Keep this link private. It allows editing and deleting your list.</p>
+          <p><a id="manage-link" target="_blank" rel="noreferrer"></a></p>
+          <button id="copy-manage-link" class="secondary-button" type="button">Copy private management link</button>
+          <p id="sharing-status" class="meta-text" role="status"></p>
         </div>
 
-        <div id="error-box" class="error-box hidden"></div>
+        <div id="error-box" class="error-box hidden" role="alert"></div>
       </main>
     </div>
 

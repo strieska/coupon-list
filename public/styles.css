@@ -157,6 +157,16 @@ button:hover {
   word-break: break-all;
 }
 
+.sharing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.result-box .qr-code {
+  margin-bottom: 20px;
+}
+
 .qr-code {
   display: block;
   margin: 12px auto 0;
