@@ -177,6 +177,7 @@ function getPublicListPayload(list) {
     id: list.id,
     mode: list.mode,
     title: list.title || 'Coupon chain',
+    christmasDesign: list.christmasDesign === true,
     createdAt: list.createdAt,
     coupons: (list.coupons || []).map((coupon) => ({
       id: coupon.id,
@@ -246,6 +247,10 @@ app.post('/api/lists', async (req, res) => {
     const requestedMode = String(rawBody.mode || 'sequential').toLowerCase();
     const mode = requestedMode === 'open' ? 'open' : 'sequential';
 
+    if (rawBody.christmasDesign !== undefined && typeof rawBody.christmasDesign !== 'boolean') {
+      return res.status(400).json({ error: 'Christmas design must be a boolean.' });
+    }
+
     if (!Array.isArray(rawCoupons) || rawCoupons.length === 0) {
       return res.status(400).json({ error: 'Provide at least one coupon.' });
     }
@@ -261,6 +266,7 @@ app.post('/api/lists', async (req, res) => {
       managementKey: randomManagementKey(),
       title: String(rawBody.title || 'Coupon chain').trim() || 'Coupon chain',
       mode,
+      christmasDesign: rawBody.christmasDesign === true,
       createdAt: new Date().toISOString(),
       coupons
     };
@@ -279,6 +285,7 @@ app.post('/api/lists', async (req, res) => {
       redeemId: list.id,
       mode: list.mode,
       title: list.title,
+      christmasDesign: list.christmasDesign,
       redeemLink,
       managementLink,
       qrCode,

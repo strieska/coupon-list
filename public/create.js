@@ -36,6 +36,7 @@ form.addEventListener('submit', async (event) => {
   const body = {
     title: formData.get('title'),
     mode: formData.get('mode'),
+    christmasDesign: formData.has('christmasDesign'),
     coupons: formData.get('coupons')
   };
 

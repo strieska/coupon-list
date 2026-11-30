@@ -92,6 +92,7 @@ async function redeemCoupon(couponId, action) {
 
 function renderList(list) {
   hideError();
+  document.body.classList.toggle('christmas-theme', list.christmasDesign === true);
   listTitle.textContent = list.title || 'Coupon chain';
 
   if (!list?.coupons?.length) {

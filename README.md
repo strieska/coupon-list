@@ -39,6 +39,7 @@ Open `/new`, input one or more coupon items, choose a mode, and submit. The serv
 - QR code image for the redeem link
 
 The title is shown on the public redeem page and can be changed later from the management page.
+Optionally select **Use Christmas design** to give the redeem page a festive color scheme. Existing lists and new lists without this option keep the standard design.
 
 ## API reference
 
@@ -55,6 +56,7 @@ Body example:
 {
   "mode": "sequential",
   "title": "Birthday treats",
+  "christmasDesign": false,
   "coupons": [
     { "title": "Free coffee", "description": "Complimentary coffee for one person." },
     { "title": "Movie night", "description": "Two tickets for a weekend screening." }
@@ -83,6 +85,7 @@ GET /api/lists/:listId
 ```
 
 Returns the current list state for rendering the share page.
+The `christmasDesign` boolean indicates whether the festive design is enabled; it defaults to `false` for older lists.
 
 ### Fetch list in management mode
 

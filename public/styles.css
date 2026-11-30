@@ -175,6 +175,21 @@ button:hover {
   flex: 1;
 }
 
+.theme-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+
+.theme-option input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #7cd9ff;
+}
+
 .coupon-list {
   display: grid;
   gap: 14px;
@@ -326,6 +341,91 @@ button:hover {
   padding: 12px 14px;
   border-radius: 14px;
   margin-top: 16px;
+}
+
+.christmas-theme {
+  --panel-border: rgba(232, 198, 117, 0.3);
+  --text: #fff8e9;
+  --muted: #e3dccd;
+  --accent: #e8c675;
+  --active: linear-gradient(135deg, #8e2635, #591c2a);
+  --locked: rgba(25, 55, 42, 0.88);
+  --redeemed: rgba(78, 100, 84, 0.9);
+  --shadow: 0 26px 70px rgba(3, 15, 9, 0.42);
+  isolation: isolate;
+  background: radial-gradient(circle at top, rgba(174, 47, 55, 0.3), transparent 35%), linear-gradient(180deg, #32151c 0%, #173c2c 55%, #205342 100%);
+}
+
+.christmas-theme::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.3;
+  background-image:
+    radial-gradient(circle, rgba(255, 248, 233, 0.75) 1px, transparent 1.8px),
+    radial-gradient(circle, rgba(232, 198, 117, 0.6) 1px, transparent 1.8px);
+  background-size: 83px 97px, 131px 149px;
+  background-position: 13px 22px, 57px 68px;
+}
+
+.christmas-theme .topbar {
+  margin-bottom: 20px;
+  padding: 0 4px 14px;
+  border-bottom: 1px solid rgba(232, 198, 117, 0.3);
+}
+
+.christmas-theme .topbar::after {
+  content: "✦";
+  color: var(--accent);
+  font-size: 1.6rem;
+  text-shadow: 0 0 18px rgba(232, 198, 117, 0.55);
+}
+
+.christmas-theme .panel,
+.christmas-theme .empty-state {
+  background: rgba(13, 34, 25, 0.85);
+}
+
+.christmas-theme .coupon-card {
+  background: rgba(105, 33, 43, 0.9);
+}
+
+.christmas-theme .coupon-card.active {
+  background: var(--active);
+  border-color: rgba(232, 198, 117, 0.65);
+}
+
+.christmas-theme .coupon-card.active::before {
+  background: linear-gradient(180deg, #f3d992, #f0a3a5);
+}
+
+.christmas-theme .coupon-card.locked {
+  background: var(--locked);
+}
+
+.christmas-theme .coupon-card.redeemed {
+  background: var(--redeemed);
+}
+
+.christmas-theme .coupon-card.skipped {
+  background: #e7eaec;
+}
+
+.christmas-theme .action-button {
+  background: linear-gradient(135deg, #f3d992, #e8c675);
+  color: #28171a;
+}
+
+.christmas-theme .action-button.skip {
+  background: linear-gradient(135deg, #f0a3a5, #d76b75);
+  color: #321318;
+}
+
+.christmas-theme button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 @media (max-width: 420px) {
